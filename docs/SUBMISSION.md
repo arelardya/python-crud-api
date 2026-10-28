@@ -1,9 +1,9 @@
 # Laporan Praktikum CI/CD - Draft
 
-Nama: [isi nama]
+Nama: Farrel Ardya
 NIM / kelas: [isi]
-URL repository: [isi URL tanpa token]
-Tanggal pengujian: [isi tanggal aktual]
+URL repository: https://github.com/arelardya/python-crud-api
+Tanggal verifikasi lokal/Docker: 28 Oktober 2026 (WIB); Jenkins/webhook: belum diuji
 
 ## Status dan bukti
 
@@ -99,13 +99,18 @@ langkah perbaikan umum karena data tugas dapat hilang.
 
 ## Kegagalan nyata dan perbaikan
 
-Isi berdasarkan kejadian yang benar-benar diamati selama pelaksanaan:
+Kegagalan setup yang benar-benar terjadi sebelum build Jenkins pertama:
 
-- Gejala dan pesan error: [isi]
-- Tahap / nomor build: [isi]
-- Penyebab yang sudah diverifikasi: [isi]
-- Langkah perbaikan: [isi]
-- Hasil pengujian ulang dan bukti: [isi]
+- Gejala: Docker Compose menolak network jenkins-net karena label Compose tidak cocok.
+- Tahap: startup infrastruktur, belum ada nomor build Jenkins.
+- Penyebab: script deployment API sudah membuat network tersebut di luar Compose.
+- Perbaikan: network ditandai external di compose.yaml; start-jenkins.sh membuatnya
+  hanya bila belum ada, sehingga API dan Jenkins memakai network yang sama.
+- Pengujian ulang: container jenkins-server berhasil berjalan; Docker CLI di Jenkins
+  berhasil terhubung ke Docker Engine. Lihat evidence/verification.md.
+
+Hasil CRUD dan persistensi manual sudah tersimpan. Bukti persistensi melalui Jenkins
+masih harus ditambahkan setelah credential dan build Jenkins berfungsi.
 
 Contoh masalah yang telah dicegah pada implementasi: localhost di dalam Jenkins
 menunjuk ke container Jenkins sendiri. Implementasi memakai network bersama dan

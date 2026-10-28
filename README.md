@@ -51,7 +51,7 @@ docker build -t python-crud-api:manual .
 sh scripts/deploy.sh python-crud-api:manual
 curl -i http://localhost:5001/health
 # Build and start Jenkins:
-docker compose up -d --build
+sh scripts/start-jenkins.sh
 ```
 
 Jenkins: http://localhost:8082. API: http://localhost:5001. The pipeline replaces `production-api-container` while

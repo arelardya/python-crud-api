@@ -21,3 +21,4 @@ volumes:
 networks:
   lab:
     name: jenkins-net
+    external: true

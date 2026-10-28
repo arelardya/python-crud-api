@@ -57,7 +57,7 @@ not already exist. Never insert a PAT into the remote URL.
 ## 4. Start Jenkins
 
 ```sh
-docker compose up -d --build
+sh scripts/start-jenkins.sh
 docker compose ps
 docker exec jenkins-server docker version
 docker exec jenkins-server python3 --version
