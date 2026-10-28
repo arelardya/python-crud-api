@@ -1,26 +1,38 @@
-# Laporan Praktikum CI/CD - Draft
+# Laporan Praktikum CI/CD
 
-Nama: Farrel Ardya
+Nama: Farrel Ardya Ghalyndra
 NIM / kelas: [isi]
 URL repository: https://github.com/arelardya/python-crud-api
-Tanggal verifikasi lokal/Docker: 28 Oktober 2026 (WIB); Jenkins/webhook: belum diuji
+Tanggal pengujian: 28 Oktober 2026 (WIB)
 
 ## Status dan bukti
 
-Implementasi tersedia. Jangan menandai pengujian Jenkins, webhook, Docker, atau volume
-berhasil sebelum benar-benar dijalankan dan bukti aktual dilampirkan.
+Implementasi dan pengujian end-to-end telah berhasil.
 
-- [ ] Tugas A: repository GitHub dan Jenkins Pipeline dari SCM, semua stage sukses.
-- [ ] Tugas B: push ke main memicu build tanpa Build Now; push delivery webhook sukses.
-- [ ] Tugas C: minimal dua pesan tetap ada sesudah container diganti oleh Jenkins.
-- [x] Tugas D: kode test otomatis, Docker HEALTHCHECK, dan tag commit SHA tersedia.
-- [ ] Tugas D: eksekusi fitur tambahan terverifikasi di Docker/Jenkins.
-- [ ] Screenshot Jenkins job dan nomor build sukses.
-- [ ] Console Output: checkout, syntax, tests, image build, deploy, health.
-- [ ] Screenshot webhook push delivery sukses, dengan data sensitif disembunyikan.
-- [ ] Output curl health, POST, GET, DELETE, dan validasi input.
-- [ ] JSON before/after, nomor build dan identitas container sebelum/sesudah redeploy.
-- [ ] Satu kegagalan nyata dan langkah perbaikannya dicatat.
+- [x] Tugas A: repository privat GitHub dan Pipeline dari SCM; build #1 dan #2 sukses.
+- [x] Tugas B: push ke main memicu build #2 tanpa Build Now; push delivery HTTP 200.
+- [x] Tugas C: dua pesan sebelum build #2 tetap tersedia setelah container diganti.
+- [x] Tugas D: test otomatis, Docker HEALTHCHECK, dan tag commit SHA terverifikasi.
+- [x] Screenshot Jenkins sukses: evidence/jenkins-build-2.png.
+- [x] Console Output lengkap: evidence/jenkins-build-2-console.txt.
+- [x] Screenshot webhook sukses: evidence/github-push-200.png.
+- [x] Curl health, CRUD, dan validasi: evidence/curl-crud.txt.
+- [x] Persistensi: evidence/before.json, evidence/after.json, dan identitas container.
+- [x] Kegagalan setup nyata dan perbaikannya dijelaskan di bawah.
+
+### Jejak pengujian otomatis
+
+- Commit: a242e2a41ffb63e9ac180d6b9bcf70acea9bade6.
+- Push delivery: 4e5d9c62-d29e-11f1-818a-e8c6a71dd15d.
+- Waktu delivery: 28 Oktober 2026, 14:07:59 WIB; respons HTTP 200.
+- Build Jenkins #2: dimulai sekitar 14:08:05 WIB; SUCCESS.
+- Penyebab build: "Started by GitHub push by arelardya".
+- Seluruh stage checkout, syntax, 10 test, build image, deploy, dan health check lolos.
+- API: http://localhost:5001; Jenkins: http://localhost:8082.
+- Dua pesan dibuat pukul 14:07:49 WIB dan masih tersedia sesudah deployment #2.
+- Container sebelum: a0483cd5e649f2e14517251b75d8377afb390711cf55daa60cc24b531d0a7ca7.
+- Container sesudah: e69f69cc4daef2e8a6836bf4e1a3a386001a059786c2c48b11dfb0dd5a877bc2.
+- Volume: production-api-data, mount /var/lib/backend_data.
 
 Simpan bukti lokal di `evidence/`. Direktori ini diabaikan Git untuk menghindari publikasi
 log atau screenshot sensitif secara tidak sengaja. Lampirkan bukti yang sudah diperiksa
@@ -109,8 +121,7 @@ Kegagalan setup yang benar-benar terjadi sebelum build Jenkins pertama:
 - Pengujian ulang: container jenkins-server berhasil berjalan; Docker CLI di Jenkins
   berhasil terhubung ke Docker Engine. Lihat evidence/verification.md.
 
-Hasil CRUD dan persistensi manual sudah tersimpan. Bukti persistensi melalui Jenkins
-masih harus ditambahkan setelah credential dan build Jenkins berfungsi.
+Hasil CRUD dan persistensi melalui deployment Jenkins #2 telah tersimpan di evidence/.
 
 Contoh masalah yang telah dicegah pada implementasi: localhost di dalam Jenkins
 menunjuk ke container Jenkins sendiri. Implementasi memakai network bersama dan
