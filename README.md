@@ -87,3 +87,8 @@ These commands write actual results under `evidence/`, which is excluded from Gi
 Do not run the before/after pair without a real deployment between them and claim
 it proves container persistence. Save Jenkins build numbers/container IDs as well.
 Never include credentials in source files, screenshots, logs, or the submission.
+
+## Automatic webhook verification
+
+The GitHub push integration was connected on 28 October 2026. A README commit is
+used to verify that GitHub triggers the Jenkins pipeline without pressing Build Now.
