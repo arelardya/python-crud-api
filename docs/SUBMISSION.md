@@ -1,7 +1,8 @@
 # Laporan Praktikum CI/CD
 
 Nama: Farrel Ardya Ghalyndra
-NIM / kelas: [isi]
+NIM: 101012330102
+Kelas: TT-47-10
 URL repository: https://github.com/arelardya/python-crud-api
 Tanggal pengujian: 28 Oktober 2026 (WIB)
 
