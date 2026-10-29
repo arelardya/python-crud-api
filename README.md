@@ -7,7 +7,11 @@ Data pesan disimpan pada Docker named volume `production-api-data`.
 
 ```sh
 docker build -t python-crud-api:manual .
-sh scripts/deploy.sh python-crud-api:manual
+docker network inspect jenkins-net >/dev/null 2>&1 || docker network create jenkins-net
+docker volume create production-api-data
+docker run -d --name production-api-container --network jenkins-net \
+  -p 127.0.0.1:5001:5000 \
+  -v production-api-data:/var/lib/backend_data python-crud-api:manual
 curl -i http://localhost:5001/health
 ```
 
@@ -30,6 +34,14 @@ curl -i -X POST http://localhost:5001/messages \
 
 Pesan harus berupa string yang tidak kosong dan maksimal 500 karakter.
 
+## Struktur proyek
+
+- `app.py`: kode aplikasi REST API.
+- `tests/test_api.py`: pengujian otomatis untuk aplikasi.
+- `Dockerfile`: image aplikasi dan HEALTHCHECK.
+- `Jenkinsfile`: seluruh tahap pipeline, termasuk deployment langsung.
+- `compose.yaml` dan `infra/Dockerfile.jenkins`: konfigurasi Jenkins di Docker.
+
 ## Pengujian
 
 ```sh
@@ -39,7 +51,8 @@ python3 -m unittest discover -s tests -v
 ## Jenkins
 
 ```sh
-sh scripts/start-jenkins.sh
+docker network inspect jenkins-net >/dev/null 2>&1 || docker network create jenkins-net
+docker compose up -d --build
 ```
 
 Jenkins tersedia pada `http://localhost:8082`. Job menggunakan `Jenkinsfile`
