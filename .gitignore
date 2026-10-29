@@ -4,4 +4,3 @@ __pycache__/
 .venv/
 .local-data/
 evidence/*
-!evidence/.gitkeep
